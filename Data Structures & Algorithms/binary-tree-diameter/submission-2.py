@@ -1,0 +1,24 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+        if root is None:
+            return 0
+        L = self.height(root.left)
+        R = self.height(root.right)
+        D = L+R
+        maxD = 0
+        left_max = self.diameterOfBinaryTree(root.left)
+        right_max = self.diameterOfBinaryTree(root.right)
+        return max(D,left_max,right_max)
+
+    def height(self, root):
+        if root is None:
+            return 0
+        return 1 + max(self.height(root.left), self.height(root.right))
+
